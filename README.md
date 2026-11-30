@@ -105,11 +105,10 @@
 
 ### 📊 Contributions
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-rainbow.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-season-animate.svg" />
-  <img src="./profile-3d-contrib/profile-night-rainbow.svg" alt="3D contribution graph" />
-</picture>
+<p align="center">
+  <a href="https://johanstefanes.github.io/JohanStefanes/"><img src="./docs/contrib.svg" alt="3D contribution graph, click for the interactive version" width="100%" /></a>
+  <br><sub>click to explore it in 3D</sub>
+</p>
 
 ---
 

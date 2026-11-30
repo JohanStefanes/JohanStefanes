@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Johan Stefanes · Contributions in 3D</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0d1117; color: #cdd6f4; font: 14px/1.4 system-ui, sans-serif; overflow: hidden; }
+  canvas { display: block; }
+  #tip { position: fixed; pointer-events: none; padding: 6px 10px; border-radius: 8px; background: #1e1e2e; border: 1px solid #45475a; opacity: 0; transition: opacity .12s; white-space: nowrap; }
+  #hint { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); color: #7f849c; font-size: 12px; }
+  a#back { position: fixed; top: 16px; left: 18px; color: #89b4fa; text-decoration: none; font-weight: 600; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<a id="back" href="https://github.com/JohanStefanes">← github.com/JohanStefanes</a>
+<div id="tip" role="status" aria-live="polite"></div>
+<div id="hint">drag to rotate · scroll to zoom · hover a day</div>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const PALETTE = ["#313244", "#3e5f8f", "#74c7ec", "#89b4fa", "#b4befe", "#cba6f7"];
+const weeks = await (await fetch("contrib.json")).json();
+const days = weeks.flatMap((wk, w) => wk.map(d => ({ ...d, wi: w })));
+
+// same scale as the README image: quantile colours, log heights
+const nz = days.map(d => d.c).filter(c => c > 0).sort((a, b) => a - b);
+const q = p => nz.length ? nz[Math.floor(p * (nz.length - 1))] : 1;
+const th = [q(.25), q(.5), q(.75), q(.92)];
+const top = Math.max(1, ...days.map(d => d.c));
+const level = c => c === 0 ? 0 : 1 + th.filter(t => c > t).length;
+const height = c => c === 0 ? 0.15 : 0.4 + 9 * Math.log1p(c) / Math.log1p(top);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 500);
+// fit the 53-week grid to the viewport width
+const fit = () => {
+  const hfov = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect);
+  const dist = 31 / Math.tan(hfov / 2);
+  camera.position.copy(new THREE.Vector3(0.45, 0.42, 0.7).normalize().multiplyScalar(dist));
+  camera.lookAt(0, 0, 0);
+};
+fit();
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xcdd6f4, 0x11111b, 1.1));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+sun.position.set(20, 40, 10);
+scene.add(sun);
+
+const geo = new THREE.BoxGeometry(0.86, 1, 0.86);
+geo.translate(0, 0.5, 0); // grow from the floor
+const mesh = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ roughness: 0.55, metalness: 0.05 }), days.length);
+const cx = weeks.length / 2, cz = 3.5, m = new THREE.Matrix4(), col = new THREE.Color();
+days.forEach((d, i) => mesh.setColorAt(i, col.set(PALETTE[level(d.c)])));
+scene.add(mesh);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.autoRotate = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+controls.autoRotateSpeed = 0.6;
+controls.minDistance = 15;
+controls.maxDistance = 220;
+controls.maxPolarAngle = Math.PI * 0.47;
+controls.addEventListener("start", () => (controls.autoRotate = false));
+
+const t0 = performance.now(), reduce = !controls.autoRotate;
+function layout(now) {
+  days.forEach((d, i) => {
+    const k = reduce ? 1 : Math.min(1, Math.max(0, (now - t0) / 900 - (d.wi + d.w) * 0.02));
+    const e = 1 - Math.pow(1 - k, 3);
+    m.makeScale(1, Math.max(0.001, height(d.c) * e), 1).setPosition(d.wi - cx, 0, d.w - cz);
+    mesh.setMatrixAt(i, m);
+  });
+  mesh.instanceMatrix.needsUpdate = true;
+}
+
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(-9, -9), tip = document.getElementById("tip");
+let hovered = -1;
+addEventListener("pointermove", e => {
+  ptr.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  tip.style.left = e.clientX + 14 + "px";
+  tip.style.top = e.clientY + 14 + "px";
+});
+function hover() {
+  ray.setFromCamera(ptr, camera);
+  const hit = ray.intersectObject(mesh)[0];
+  const i = hit ? hit.instanceId : -1;
+  if (i === hovered) return;
+  if (hovered >= 0) mesh.setColorAt(hovered, col.set(PALETTE[level(days[hovered].c)]));
+  hovered = i;
+  if (i >= 0) {
+    mesh.setColorAt(i, col.set("#f9e2af"));
+    const d = days[i], when = new Date(d.d + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+    tip.textContent = `${when} · ${d.c} contribution${d.c === 1 ? "" : "s"}`;
+  }
+  tip.style.opacity = i >= 0 ? 1 : 0;
+  mesh.instanceColor.needsUpdate = true;
+}
+
+addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  if (controls.autoRotate) fit();
+});
+renderer.setAnimationLoop(now => {
+  if (now - t0 < 3500) layout(now);
+  controls.update();
+  hover();
+  renderer.render(scene, camera);
+});
+layout(t0);
+setTimeout(() => layout(t0 + 1e6), 3600); // final heights even if frames were throttled
+window.__mesh = mesh;
+</script>
+</body>
+</html>
