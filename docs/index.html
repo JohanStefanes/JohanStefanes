@@ -26,7 +26,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-const PALETTE = ["#313244", "#3e5f8f", "#74c7ec", "#89b4fa", "#b4befe", "#cba6f7"];
+const PALETTE = ["#2d333b", "#0e4429", "#006d32", "#26a641", "#39d353", "#7ee787"];
 const weeks = await (await fetch("contrib.json")).json();
 const days = weeks.flatMap((wk, w) => wk.map(d => ({ ...d, wi: w })));
 
