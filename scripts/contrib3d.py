@@ -69,6 +69,7 @@ def svg(weeks: list[list[dict]]) -> str:
     width = int(ox + len(weeks) * cos + 20)
     height = int(oy + (len(weeks) + 7) * sin + 20)
     parts = []
+    xs, ys = [], []
     # back-to-front so nearer bars overdraw farther ones
     for w, d, c in sorted(cells, key=lambda t: (t[0] + t[1], t[0])):
         lv = level(c, th)
@@ -78,6 +79,8 @@ def svg(weeks: list[list[dict]]) -> str:
         topf = f"{x},{y - h} {x + cos},{y - h + sin} {x},{y - h + 2 * sin} {x - cos},{y - h + sin}"
         left = f"{x - cos},{y - h + sin} {x},{y - h + 2 * sin} {x},{y + 2 * sin} {x - cos},{y + sin}"
         right = f"{x + cos},{y - h + sin} {x},{y - h + 2 * sin} {x},{y + 2 * sin} {x + cos},{y + sin}"
+        xs += [x - cos, x + cos]
+        ys += [y - h, y + 2 * sin]
         delay = (w + d) * 0.025
         parts.append(
             f'<g class="b" style="animation-delay:{delay:.3f}s">'
@@ -91,8 +94,11 @@ def svg(weeks: list[list[dict]]) -> str:
         "@keyframes grow{to{transform:scaleY(1)}}"
         "@media (prefers-reduced-motion:reduce){.b{animation:none;transform:none}}"
     )
+    pad = 6  # crop to the drawn model so it fills the README width
+    vx, vy = min(xs) - pad, min(ys) - pad
+    width, height = round(max(xs) - vx + pad), round(max(ys) - vy + pad)
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vx:.0f} {vy:.0f} {width} {height}" width="{width}" height="{height}" '
         f'role="img" aria-label="3D contribution graph"><style>{style}</style>{"".join(parts)}</svg>'
     )
 
