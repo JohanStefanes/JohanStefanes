@@ -103,11 +103,13 @@
 
 ---
 
-### 🟡 Pac-Man eating my contributions
+### 📊 Contributions
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/JohanStefanes/JohanStefanes/pacman/pacman-contribution-graph-dark.svg" alt="pacman contribution graph" />
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-rainbow.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-season-animate.svg" />
+  <img src="./profile-3d-contrib/profile-night-rainbow.svg" alt="3D contribution graph" />
+</picture>
 
 ---
 
