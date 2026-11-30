@@ -78,9 +78,12 @@ def svg(weeks: list[list[dict]]) -> str:
         h = 2.0 if c == 0 else 4 + hmax * math.log1p(c) / math.log1p(top)
         x, y = ox + (w - d) * cos, oy + (w + d) * sin
         col = PALETTE[lv]
-        topf = f"{x},{y - h} {x + cos},{y - h + sin} {x},{y - h + 2 * sin} {x - cos},{y - h + sin}"
-        left = f"{x - cos},{y - h + sin} {x},{y - h + 2 * sin} {x},{y + 2 * sin} {x - cos},{y + sin}"
-        right = f"{x + cos},{y - h + sin} {x},{y - h + 2 * sin} {x},{y + 2 * sin} {x + cos},{y + sin}"
+        g = 0.12  # gap between bars: shrink each cell around its centre
+        cx, cy = x, y + sin
+        a, b = cos * (1 - g), sin * (1 - g)
+        topf = f"{cx},{cy - h - b} {cx + a},{cy - h} {cx},{cy - h + b} {cx - a},{cy - h}"
+        left = f"{cx - a},{cy - h} {cx},{cy - h + b} {cx},{cy + b} {cx - a},{cy}"
+        right = f"{cx + a},{cy - h} {cx},{cy - h + b} {cx},{cy + b} {cx + a},{cy}"
         xs += [x - cos, x + cos]
         ys += [y - h, y + 2 * sin]
         delay = (w + d) * 0.025
@@ -91,7 +94,7 @@ def svg(weeks: list[list[dict]]) -> str:
             f'<polygon points="{topf}" fill="{col}"/></g>'
         )
     style = (
-        ".b{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);"
+        ".b polygon{stroke:#0d1117;stroke-width:.6;stroke-linejoin:round}.b{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);"
         "animation:grow .9s cubic-bezier(.2,.8,.2,1) forwards}"
         "@keyframes grow{to{transform:scaleY(1)}}"
         "@media (prefers-reduced-motion:reduce){.b{animation:none;transform:none}}"
