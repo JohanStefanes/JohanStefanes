@@ -15,6 +15,8 @@ from datetime import date, timedelta
 QUERY = """query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{
 weeks{contributionDays{date contributionCount weekday}}}}}}"""
 
+WINDOW_WEEKS = 26  # rolling half year: activity on this account started mid-2026
+
 # Low -> high activity (GitHub greens)
 PALETTE = ["#2d333b", "#0e4429", "#006d32", "#26a641", "#39d353", "#7ee787"]
 
@@ -136,6 +138,7 @@ def write_readme_model(model: str) -> None:
 def main() -> None:
     weeks = demo() if "--demo" in sys.argv else fetch(sys.argv[1])
     assert len(weeks) >= 52 and all(len(wk) <= 7 for wk in weeks), "unexpected calendar shape"
+    weeks = weeks[-WINDOW_WEEKS:]
     os.makedirs("docs", exist_ok=True)
     with open("docs/contrib.json", "w") as f:
         json.dump(weeks, f, separators=(",", ":"))
