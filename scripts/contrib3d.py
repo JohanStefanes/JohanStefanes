@@ -97,31 +97,6 @@ def svg(weeks: list[list[dict]]) -> str:
     )
 
 
-def stl(weeks: list[list[dict]]) -> str:
-    """ASCII STL: one floor slab plus one box per active day (GitHub renders ```stl blocks in 3D)."""
-    cells = [(w, day["w"], day["c"]) for w, wk in enumerate(weeks) for day in wk]
-    top = max([c for _, _, c in cells] + [1])
-    out = ["solid contributions"]
-
-    def box(x0, y0, z0, x1, y1, z1):
-        v = [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0), (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)]
-        faces = [((4, 5, 6), (4, 6, 7), (0, 0, 1)), ((0, 2, 1), (0, 3, 2), (0, 0, -1)), ((0, 1, 5), (0, 5, 4), (0, -1, 0)),
-                 ((2, 3, 7), (2, 7, 6), (0, 1, 0)), ((1, 2, 6), (1, 6, 5), (1, 0, 0)), ((3, 0, 4), (3, 4, 7), (-1, 0, 0))]
-        for a, b, n in faces:
-            for tri in (a, b):
-                out.append("facet normal %d %d %d\nouter loop" % n)
-                out.extend("vertex %g %g %g" % v[i] for i in tri)
-                out.append("endloop\nendfacet")
-
-    rows = max(len(wk) for wk in weeks)
-    box(-0.1, -0.1, -0.3, len(weeks) - 0.1, rows - 0.1, 0)  # floor
-    for w, d, c in cells:
-        if c:
-            h = round(0.4 + 9 * math.log1p(c) / math.log1p(top), 2)
-            box(w + 0.05, (rows - 1 - d) + 0.05, 0, w + 0.85, (rows - 1 - d) + 0.85, h)
-    out.append("endsolid contributions")
-    return "\n".join(out)
-
 
 def main() -> None:
     weeks = demo() if "--demo" in sys.argv else fetch(sys.argv[1])
@@ -131,16 +106,6 @@ def main() -> None:
         json.dump(weeks, f, separators=(",", ":"))
     with open("docs/contrib.svg", "w") as f:
         f.write(svg(weeks))
-    model = stl(weeks)
-    with open("docs/contrib.stl", "w") as f:
-        f.write(model)
-    with open("README.md") as f:
-        readme = f.read()
-    start, end = "<!-- contrib3d:start -->", "<!-- contrib3d:end -->"
-    assert start in readme and end in readme, "README markers missing"
-    head, rest = readme.split(start, 1)
-    with open("README.md", "w") as f:
-        f.write(f"{head}{start}\n```stl\n{model}\n```\n{end}{rest.split(end, 1)[1]}")
     print(f"{sum(len(w) for w in weeks)} days written")
 
 
