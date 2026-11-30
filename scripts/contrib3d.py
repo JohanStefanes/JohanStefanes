@@ -104,6 +104,35 @@ def svg(weeks: list[list[dict]]) -> str:
 
 
 
+def stl(weeks: list[list[dict]]) -> str:
+    """ASCII STL of the active days only (GitHub renders ```stl blocks as a rotatable 3D viewer)."""
+    cells = [(w, day["w"], day["c"]) for w, wk in enumerate(weeks) for day in wk if day["c"]]
+    top = max([c for _, _, c in cells] + [1])
+    out = ["solid contributions"]
+    for w, d, c in cells:
+        h = round(0.4 + 9 * math.log1p(c) / math.log1p(top), 2)
+        x0, y0, x1, y1 = w + 0.08, 6 - d + 0.08, w + 0.92, 6 - d + 0.92
+        v = [(x0, y0, 0), (x1, y0, 0), (x1, y1, 0), (x0, y1, 0), (x0, y0, h), (x1, y0, h), (x1, y1, h), (x0, y1, h)]
+        for a, b, n in [((4, 5, 6), (4, 6, 7), (0, 0, 1)), ((0, 2, 1), (0, 3, 2), (0, 0, -1)), ((0, 1, 5), (0, 5, 4), (0, -1, 0)),
+                        ((2, 3, 7), (2, 7, 6), (0, 1, 0)), ((1, 2, 6), (1, 6, 5), (1, 0, 0)), ((3, 0, 4), (3, 4, 7), (-1, 0, 0))]:
+            for tri in (a, b):
+                out.append("facet normal %d %d %d\nouter loop" % n)
+                out.extend("vertex %g %g %g" % v[i] for i in tri)
+                out.append("endloop\nendfacet")
+    out.append("endsolid contributions")
+    return "\n".join(out)
+
+
+def write_readme_model(model: str) -> None:
+    start, end = "<!-- contrib3d:start -->", "<!-- contrib3d:end -->"
+    with open("README.md") as f:
+        readme = f.read()
+    assert start in readme and end in readme, "README markers missing"
+    head, rest = readme.split(start, 1)
+    with open("README.md", "w") as f:
+        f.write(f"{head}{start}\n\n```stl\n{model}\n```\n\n{end}{rest.split(end, 1)[1]}")
+
+
 def main() -> None:
     weeks = demo() if "--demo" in sys.argv else fetch(sys.argv[1])
     assert len(weeks) >= 52 and all(len(wk) <= 7 for wk in weeks), "unexpected calendar shape"
@@ -112,6 +141,7 @@ def main() -> None:
         json.dump(weeks, f, separators=(",", ":"))
     with open("docs/contrib.svg", "w") as f:
         f.write(svg(weeks))
+    write_readme_model(stl(weeks))
     print(f"{sum(len(w) for w in weeks)} days written")
 
 
