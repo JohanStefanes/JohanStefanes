@@ -7678,16 +7678,16 @@ endloop
 endfacet
 facet normal 0 0 1
 outer loop
-vertex 25.08 4.08 2.15
-vertex 25.92 4.08 2.15
-vertex 25.92 4.92 2.15
+vertex 25.08 4.08 2.6
+vertex 25.92 4.08 2.6
+vertex 25.92 4.92 2.6
 endloop
 endfacet
 facet normal 0 0 1
 outer loop
-vertex 25.08 4.08 2.15
-vertex 25.92 4.92 2.15
-vertex 25.08 4.92 2.15
+vertex 25.08 4.08 2.6
+vertex 25.92 4.92 2.6
+vertex 25.08 4.92 2.6
 endloop
 endfacet
 facet normal 0 0 -1
@@ -7708,56 +7708,140 @@ facet normal 0 -1 0
 outer loop
 vertex 25.08 4.08 0
 vertex 25.92 4.08 0
-vertex 25.92 4.08 2.15
+vertex 25.92 4.08 2.6
 endloop
 endfacet
 facet normal 0 -1 0
 outer loop
 vertex 25.08 4.08 0
-vertex 25.92 4.08 2.15
-vertex 25.08 4.08 2.15
+vertex 25.92 4.08 2.6
+vertex 25.08 4.08 2.6
 endloop
 endfacet
 facet normal 0 1 0
 outer loop
 vertex 25.92 4.92 0
 vertex 25.08 4.92 0
-vertex 25.08 4.92 2.15
+vertex 25.08 4.92 2.6
 endloop
 endfacet
 facet normal 0 1 0
 outer loop
 vertex 25.92 4.92 0
-vertex 25.08 4.92 2.15
-vertex 25.92 4.92 2.15
+vertex 25.08 4.92 2.6
+vertex 25.92 4.92 2.6
 endloop
 endfacet
 facet normal 1 0 0
 outer loop
 vertex 25.92 4.08 0
 vertex 25.92 4.92 0
-vertex 25.92 4.92 2.15
+vertex 25.92 4.92 2.6
 endloop
 endfacet
 facet normal 1 0 0
 outer loop
 vertex 25.92 4.08 0
-vertex 25.92 4.92 2.15
-vertex 25.92 4.08 2.15
+vertex 25.92 4.92 2.6
+vertex 25.92 4.08 2.6
 endloop
 endfacet
 facet normal -1 0 0
 outer loop
 vertex 25.08 4.92 0
 vertex 25.08 4.08 0
-vertex 25.08 4.08 2.15
+vertex 25.08 4.08 2.6
 endloop
 endfacet
 facet normal -1 0 0
 outer loop
 vertex 25.08 4.92 0
-vertex 25.08 4.08 2.15
-vertex 25.08 4.92 2.15
+vertex 25.08 4.08 2.6
+vertex 25.08 4.92 2.6
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 25.08 3.08 4.9
+vertex 25.92 3.08 4.9
+vertex 25.92 3.92 4.9
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 25.08 3.08 4.9
+vertex 25.92 3.92 4.9
+vertex 25.08 3.92 4.9
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 25.08 3.08 0
+vertex 25.92 3.92 0
+vertex 25.92 3.08 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 25.08 3.08 0
+vertex 25.08 3.92 0
+vertex 25.92 3.92 0
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 25.08 3.08 0
+vertex 25.92 3.08 0
+vertex 25.92 3.08 4.9
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 25.08 3.08 0
+vertex 25.92 3.08 4.9
+vertex 25.08 3.08 4.9
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 25.92 3.92 0
+vertex 25.08 3.92 0
+vertex 25.08 3.92 4.9
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 25.92 3.92 0
+vertex 25.08 3.92 4.9
+vertex 25.92 3.92 4.9
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 25.92 3.08 0
+vertex 25.92 3.92 0
+vertex 25.92 3.92 4.9
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 25.92 3.08 0
+vertex 25.92 3.92 4.9
+vertex 25.92 3.08 4.9
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 25.08 3.92 0
+vertex 25.08 3.08 0
+vertex 25.08 3.08 4.9
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 25.08 3.92 0
+vertex 25.08 3.08 4.9
+vertex 25.08 3.92 4.9
 endloop
 endfacet
 endsolid contributions
