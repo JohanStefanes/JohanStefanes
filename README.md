@@ -8096,6 +8096,90 @@ vertex 25.08 4.08 7.06
 vertex 25.08 4.92 7.06
 endloop
 endfacet
+facet normal 0 0 1
+outer loop
+vertex 25.08 3.08 6.91
+vertex 25.92 3.08 6.91
+vertex 25.92 3.92 6.91
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 25.08 3.08 6.91
+vertex 25.92 3.92 6.91
+vertex 25.08 3.92 6.91
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 25.08 3.08 0
+vertex 25.92 3.92 0
+vertex 25.92 3.08 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 25.08 3.08 0
+vertex 25.08 3.92 0
+vertex 25.92 3.92 0
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 25.08 3.08 0
+vertex 25.92 3.08 0
+vertex 25.92 3.08 6.91
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 25.08 3.08 0
+vertex 25.92 3.08 6.91
+vertex 25.08 3.08 6.91
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 25.92 3.92 0
+vertex 25.08 3.92 0
+vertex 25.08 3.92 6.91
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 25.92 3.92 0
+vertex 25.08 3.92 6.91
+vertex 25.92 3.92 6.91
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 25.92 3.08 0
+vertex 25.92 3.92 0
+vertex 25.92 3.92 6.91
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 25.92 3.08 0
+vertex 25.92 3.92 6.91
+vertex 25.92 3.08 6.91
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 25.08 3.92 0
+vertex 25.08 3.08 0
+vertex 25.08 3.08 6.91
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 25.08 3.92 0
+vertex 25.08 3.08 6.91
+vertex 25.08 3.92 6.91
+endloop
+endfacet
 endsolid contributions
 ```
 
